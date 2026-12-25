@@ -9,30 +9,29 @@
     "server": "hexo server"
   },
   "hexo": {
-    "version": "6.3.0"
+    "version": "8.1.2"
   },
   "dependencies": {
-    "babel-plugin-inferno": "^6.1.1",
     "bulma-stylus": "0.8.0",
-    "hexo": "^6.0.0",
-    "hexo-component-inferno": "^0.14.0",
-    "hexo-deployer-git": "^3.0.0",
-    "hexo-generator-archive": "^1.0.0",
-    "hexo-generator-category": "^1.0.0",
-    "hexo-generator-feed": "^3.0.0",
-    "hexo-generator-index": "^2.0.0",
-    "hexo-generator-tag": "^1.0.0",
-    "hexo-log": "^2.0.0",
-    "hexo-renderer-ejs": "^1.0.0",
-    "hexo-renderer-inferno": "^0.1.3",
-    "hexo-renderer-marked": "^3.3.0",
-    "hexo-renderer-stylus": "^2.0.1",
-    "hexo-server": "^2.0.0",
+    "hexo": "^8.1.2",
+    "hexo-component-inferno": "^5.1.0",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-feed": "^4.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-log": "^4.1.0",
+    "hexo-renderer-inferno": "^1.0.2",
+    "hexo-renderer-marked": "^7.0.1",
+    "hexo-renderer-stylus": "^3.0.1",
+    "hexo-server": "^3.0.0",
     "hexo-tag-aplayer": "^3.0.4",
-    "hexo-util": "^2.4.0",
-    "inferno": "^7.4.6",
-    "inferno-create-element": "^7.4.6",
-    "moment": "^2.29.1"
+    "hexo-theme-icarus": "^7.0.1",
+    "hexo-util": "^3.2.0",
+    "inferno": "^8.2.3",
+    "inferno-create-element": "^8.2.3",
+    "marked-cjk-friendly": "^0.1.4",
+    "moment": "^2.30.1"
   },
   "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
 }
