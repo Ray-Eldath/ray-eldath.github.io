@@ -6,6 +6,7 @@ show_updated: true
 cover: /img/thoughts-on-rust-1.jpg
 thumbnail: /img/thoughts-on-rust-1.jpg
 toc: true
+mathjax: true
 tags:
  - Rust
  - 程序设计范式（paradigm）
