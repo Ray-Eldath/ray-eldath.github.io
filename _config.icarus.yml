@@ -1,0 +1,152 @@
+# Version of the configuration file
+version: 7.0.0
+# Icarus theme variant, can be "default", "cyberpunk" or "m3e"
+variant: m3e
+# Color scheme: follow visitor system setting and show navbar toggle
+appearance: auto
+# Path or URL to the website's logo
+logo: /img/logo.png
+# Page metadata configurations
+head:
+    # URL or path to the website's icon
+    favicon: /img/favicon.ico
+    # Web application manifests configuration
+    manifest:
+        name: "Ray Eldath's Blog"
+        short_name: Ray Eldath
+        start_url: /
+        display: standalone
+        icons:
+            -
+                src: /img/favicon.ico
+                sizes: 32x32
+                type: image/x-icon
+    # Open Graph metadata
+    open_graph:
+        twitter_card: summary_large_image
+        twitter_id: "@nagisakaworu17"
+        twitter_site: "@nagisakaworu17"
+    # URL or path to the website's RSS atom.xml
+    rss: /atom.xml
+# Page top navigation bar configurations
+navbar:
+    sticky: true
+    menu:
+        主页: /
+        归档: /archives
+        分类: /categories
+        标签: /tags
+        留言板: /messages
+        关于我: /about
+        朋友们: /friends
+# Page footer configurations
+footer:
+    links:
+        本站所有文章基于 CC-BY-NC 4.0 协议授权:
+            icon: fab fa-creative-commons
+            url: 'https://creativecommons.org/licenses/by-nc/4.0/'
+# Article related configurations
+article:
+    # Code highlight settings
+    highlight:
+        theme: atom-one-light
+        dark_theme: atom-one-dark
+        clipboard: true
+        fold: folded
+        fold_preview: 15
+    # Show word count (stripped reading time prefix in scripts/custom.js)
+    readtime: true
+    # Filter to posts with `show_updated: true` in scripts/custom.js (works on home & post pages)
+    update_time: true
+    # Article licensing block
+    licenses:
+        'CC BY-NC 4.0':
+            icon: fab fa-creative-commons-nc
+            url: 'https://creativecommons.org/licenses/by-nc/4.0/'
+# Search plugin configurations
+search:
+    type: insight
+# Comment plugin configurations (Waline v3)
+comment:
+    type: waline
+    server_url: https://waline-ray-eldath-me.vercel.app/
+    lang: zh-CN
+    pageview: false
+    emoji:
+        - 'https://cdn.jsdelivr.net/gh/walinejs/emojis@1.0.0/tw-emoji'
+    required_meta: ['nick', 'mail']
+    login: enable
+    highlighter: false
+    tex_renderer: false
+    copyright: true
+# Donate plugin configurations
+donates:
+    -
+        type: wechat
+        qrcode: /img/mm_reward_qrcode_1606242853784.png
+    -
+        type: buymeacoffee
+        url: 'https://www.buymeacoffee.com/RayEldath'
+# Share plugin configurations
+share:
+    type: web_share
+# Sidebar configurations
+sidebar:
+    left:
+        sticky: true
+    right:
+        sticky: false
+# Sidebar widget configurations
+widgets:
+    -
+        position: left
+        type: profile
+        author: Ray Eldath
+        author_title: DB & Systems
+        location: Guangzhou, China
+        avatar: /img/avatar.jpg
+        avatar_rounded: true
+        follow_link: 'https://t.me/kaedeharakazuha17'
+        social_links:
+            GitHub:
+                icon: fab fa-github
+                url: 'https://github.com/Ray-Eldath'
+            Telegram Channel:
+                icon: fab fa-telegram
+                url: 'https://t.me/kaedeharakazuha17'
+            Twitter:
+                icon: fab fa-twitter
+                url: 'https://twitter.com/nagisakaworu17'
+            Email:
+                icon: fas fa-envelope-square
+                url: 'mailto:ray.eldath@outlook.com'
+            RSS:
+                icon: fas fa-rss
+                url: /atom.xml
+    -
+        position: right
+        type: recent_posts
+    -
+        position: right
+        type: categories
+    -
+        position: right
+        type: tags
+# Plugin configurations (MathJax is opt-in per post via front-matter `mathjax: true`)
+plugins:
+    animejs: false
+    back_to_top: true
+    busuanzi: false
+    gallery: true
+    katex: false
+    mathjax: false
+    outdated_browser: false
+    pjax: true
+    prefetch: true
+    progressbar: false
+    waline_pageview: false
+# CDN provider settings
+providers:
+    cdn: jsdelivr
+    fontcdn: google
+    iconcdn: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css"

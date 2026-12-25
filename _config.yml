@@ -5,7 +5,7 @@
 # Site
 title: Ray Eldath's Blog
 subtitle: ''
-description: ''
+description: "Ray Eldath's Blog — DB, Systems, Programming Languages, Music & Thoughts."
 keywords: Ray,Ray Eldath,blog,博客,tech,技术
 author: 'Ray Eldath'
 language: zh-CN
@@ -42,6 +42,9 @@ external_link:
 filename_case: 0
 render_drafts: false
 post_asset_folder: true
+marked:
+  prependRoot: true
+  postAsset: true
 relative_link: false
 future: true
 highlight:
@@ -84,7 +87,7 @@ meta_generator: true
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
 ## Use post's date for updated date unless set in front-matter
-updated_option: mtime
+updated_option: date
 
 # Pagination
 ## Set per_page to 0 to disable pagination
@@ -101,13 +104,6 @@ ignore:
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
 theme: icarus
-
-# Deployment
-## Docs: https://hexo.io/docs/deployment.html
-deploy:
-  type: git
-  repo: git@github.com:Ray-Eldath/ray-eldath.github.io.git
-  branch: gh-pages
 
 # RSS
 feed:

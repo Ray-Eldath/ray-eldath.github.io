@@ -1,0 +1,38 @@
+# Sidebar widget & article overrides for standalone pages
+share: null
+article:
+    highlight:
+        theme: atom-one-light
+        dark_theme: atom-one-dark
+        clipboard: true
+        fold: folded
+        fold_preview: 15
+    readtime: false
+    update_time: false
+    licenses: false
+widgets:
+    -
+        position: left
+        type: profile
+        author: Ray Eldath
+        author_title: DB & Systems
+        location: Guangzhou, China
+        avatar: /img/avatar.jpg
+        avatar_rounded: true
+        follow_link: 'https://t.me/kaedeharakazuha17'
+        social_links:
+            GitHub:
+                icon: fab fa-github
+                url: 'https://github.com/Ray-Eldath'
+            Telegram Channel:
+                icon: fab fa-telegram
+                url: 'https://t.me/kaedeharakazuha17'
+            Twitter:
+                icon: fab fa-twitter
+                url: 'https://twitter.com/nagisakaworu17'
+            Email:
+                icon: fas fa-envelope-square
+                url: 'mailto:ray.eldath@outlook.com'
+            RSS:
+                icon: fas fa-rss
+                url: /atom.xml
