@@ -440,6 +440,10 @@ html .hexo-component-share [data-share-native]:has(> button[disabled]) {
     --waline-info-color: var(--m3-on-surface-variant);
 }
 
+#waline-thread .wl-card .wl-content .wl-reply-to {
+    margin-bottom: 0;
+}
+
 /* ---------------------------------
  *  APlayer M3E Theme Integration (Auto Light & Dark via --m3-* tokens)
  * --------------------------------- */
