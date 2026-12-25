@@ -1,0 +1,513 @@
+/*
+ * Standalone overrides for hexo-theme-icarus (v7.x, variant: m3e)
+ * Keeps all site customizations outside node_modules so upstream upgrades stay clean.
+ */
+
+/* ---------------------------------
+ *  Reading Progress Bar
+ * --------------------------------- */
+/* Disable Icarus 7.x scroll-driven reading progress bar */
+body:has(.card-content.article h1.title)::after {
+    display: none !important;
+}
+
+/* ---------------------------------
+ *  Widened Responsive Layout (PJAX-safe via :has(), immune to stale body classes)
+ * --------------------------------- */
+/* 1088px-1279px: Icarus hides .column-right (merges into .column-left), so always 2-column */
+@media screen and (min-width: 1088px) and (max-width: 1279px) {
+    body > .section > .container > .columns:has(> .column-left) > .column-main {
+        flex: none;
+        width: 72%;
+    }
+
+    body > .section > .container > .columns:has(> .column-left) > .column-left {
+        flex: none;
+        width: 28%;
+    }
+
+    body > .section > .container > .columns:not(:has(> .column-left)) > .column-main {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* >= 1280px: true 2-column (75/25) vs 3-column (22/56/22) driven by live DOM */
+@media screen and (min-width: 1280px) {
+    .container,
+    .is-1-column .container,
+    .is-2-column .container,
+    .is-3-column .container {
+        width: 100%;
+        max-width: 1248px;
+    }
+
+    body > .section > .container > .columns:not(:has(> .column-right)):has(> .column-left) > .column-main {
+        flex: none;
+        width: 75%;
+    }
+
+    body > .section > .container > .columns:not(:has(> .column-right)):has(> .column-left) > .column-left {
+        flex: none;
+        width: 25%;
+    }
+
+    body > .section > .container > .columns:has(> .column-right) > .column-main {
+        flex: none;
+        width: 56%;
+    }
+
+    body > .section > .container > .columns:has(> .column-right) > .column-left,
+    body > .section > .container > .columns:has(> .column-right) > .column-right {
+        flex: none;
+        width: 22%;
+    }
+
+    body > .section > .container > .columns:not(:has(> .column-left)):not(:has(> .column-right)) > .column-main {
+        flex: none;
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 1472px) {
+    .container,
+    .is-2-column .container,
+    .is-3-column .container {
+        width: 100%;
+        max-width: 1344px;
+    }
+
+    .is-1-column .container {
+        width: 100%;
+        max-width: 1120px;
+    }
+}
+
+/* ---------------------------------
+ *  Sticky Navbar Top Mask & Compact Mobile Bar
+ * --------------------------------- */
+html .navbar-main[data-sticky]::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: var(--m3-surface);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Keep navbar item width steady when active tab toggles (no 500->700 font-weight jump) */
+html .navbar-main .navbar-start > a.navbar-item.is-active,
+html .navbar-main .navbar-start > a.navbar-item.is-active:not(:focus):not(:hover),
+html .navbar-main .navbar-item.has-dropdown .navbar-link.is-active {
+    font-weight: 500;
+    text-shadow: 0 0 .45px currentColor;
+}
+
+@media screen and (max-width: 768px) {
+    html .navbar-main {
+        padding: 6px 8px 0;
+    }
+
+    html .navbar-main .navbar-container {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
+    }
+
+    html .navbar-main .navbar-brand {
+        min-height: 44px;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    html .navbar-main .navbar-logo {
+        padding: 0 .4rem;
+    }
+
+    html .navbar-main .navbar-logo img {
+        max-height: 22px;
+    }
+
+    html .navbar-main .navbar-menu {
+        display: flex;
+        flex-grow: 0;
+        flex-shrink: 0;
+        padding: 0;
+    }
+
+    html .navbar-main .navbar-end .navbar-item,
+    html .navbar-main .navbar-toggle {
+        width: 42px;
+        height: 42px;
+        margin: 0 1px;
+        align-self: center;
+    }
+
+    html .navbar-main.is-collapsed.is-open:not(.is-measuring) .navbar-container {
+        flex-wrap: wrap;
+    }
+
+    html .navbar-main.is-collapsed.is-open:not(.is-measuring) .navbar-brand {
+        margin-right: auto;
+    }
+
+    html .navbar-main.is-collapsed.is-open:not(.is-measuring) .navbar-menu {
+        display: contents;
+    }
+
+    html .navbar-main.is-collapsed.is-open:not(.is-measuring) .navbar-start {
+        width: 100%;
+        padding-bottom: .4rem;
+    }
+}
+
+/* ---------------------------------
+ *  Typography: Sans UI/Headings + Serif Prose
+ * --------------------------------- */
+html .card-content.article .content {
+    font-family: 'Bitter', 'Noto Serif SC', 'Source Han Serif SC', 'PingFang SC', serif;
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+html .card-content.article .content h1,
+html .card-content.article .content h2,
+html .card-content.article .content h3,
+html .card-content.article .content h4,
+html .card-content.article .content h5,
+html .card-content.article .content h6 {
+    font-family: var(--m3-font);
+}
+
+html .card-content.article .content h1,
+html .card-content.article .content h2 {
+    border-bottom: 1px solid var(--m3-outline-variant);
+    padding-bottom: .2em;
+}
+
+html .card-content.article .content code,
+html .card-content.article .content pre {
+    font-family: var(--m3-font-mono);
+}
+
+/* Keep loose-list bullet/numbered headings tightly paired with their paragraph */
+html .card-content.article .content ul > li + li,
+html .card-content.article .content ol > li + li {
+    margin-top: .75em;
+}
+
+html .card-content.article .content ul > li + li:has(> p:nth-child(2)),
+html .card-content.article .content ol > li + li:has(> p:nth-child(2)) {
+    margin-top: 1.5rem;
+}
+
+html .card-content.article .content ul li > p:first-child:not(:last-child),
+html .card-content.article .content ol li > p:first-child:not(:last-child) {
+    margin-bottom: .35em;
+}
+
+/* Prevent mobile .article-meta clipping & keep wrapped row left-aligned */
+html .card-content.article .article-meta {
+    overflow-x: visible;
+}
+
+html .card-content.article .article-meta .level-left {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+    row-gap: .3rem;
+}
+
+html .card-content.article .article-meta .level-item {
+    justify-content: flex-start;
+}
+
+/* ---------------------------------
+ *  Semantic Info/Light Tag Pill (Both Light & Dark Mode)
+ * --------------------------------- */
+html .card-content .tag.is-info.is-light {
+    background-color: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+    border-radius: var(--m3-r-s);
+}
+
+html .card-content .tag.is-info.is-light a {
+    color: var(--m3-primary);
+    text-decoration-color: color-mix(in oklab, var(--m3-primary) 55%, transparent);
+}
+
+/* ---------------------------------
+ *  /friends/ Nested Cards & Selector Fix
+ * --------------------------------- */
+html .card-content.article .content .card {
+    background-color: var(--m3-surface-container);
+    border-radius: var(--m3-r-l);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--m3-outline-variant) 65%, transparent);
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+html .card-content.article .content .card .card-content {
+    padding: 1rem 1.15rem;
+}
+
+html .card-content.article .content .card .media {
+    margin-bottom: .35rem;
+}
+
+html .card-content.article .content .card .media .title.not-article-part.is-3 {
+    font-family: var(--m3-font);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 0;
+    text-decoration: none;
+    color: var(--m3-on-surface);
+}
+
+html .card-content.article .content .card .media .title.not-article-part.is-3:hover {
+    color: var(--m3-primary);
+}
+
+/* ---------------------------------
+ *  Recent Posts Widget (64px thumb, no categories, uniform spacing, full-row link)
+ * --------------------------------- */
+html .widget[data-type="recent-posts"] article.media {
+    position: relative;
+    align-items: center;
+    margin: 0 -0.5rem;
+    padding: .65rem .5rem;
+    border-radius: var(--m3-r-s);
+    transition: background-color 90ms ease-out;
+}
+
+html .widget[data-type="recent-posts"] article.media:first-of-type {
+    padding-top: .45rem;
+}
+
+html .widget[data-type="recent-posts"] article.media + article.media {
+    margin-top: 0;
+    padding-top: .65rem;
+    border-top: 1px solid color-mix(in oklab, var(--m3-outline-variant) 65%, transparent);
+}
+
+html .widget[data-type="recent-posts"] article.media:last-child {
+    margin-bottom: -0.45rem;
+    padding-bottom: .45rem;
+}
+
+html .widget[data-type="recent-posts"] article.media:hover {
+    background-color: color-mix(in oklab, var(--m3-on-surface) 5%, transparent);
+}
+
+html .widget[data-type="recent-posts"] article.media:hover .title a {
+    color: var(--m3-primary);
+}
+
+html .widget[data-type="recent-posts"] article.media .media-content {
+    position: static;
+    overflow: visible;
+    min-width: 0;
+}
+
+html .widget[data-type="recent-posts"] article.media .categories {
+    display: none;
+}
+
+html .widget[data-type="recent-posts"] article.media .title {
+    position: static;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: .92rem !important;
+    line-height: 1.4;
+}
+
+html .widget[data-type="recent-posts"] article.media .title a {
+    position: static;
+    display: inline;
+    font-size: inherit;
+    line-height: inherit;
+    transition: color 90ms ease-out;
+}
+
+html .widget[data-type="recent-posts"] article.media .title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+html .widget[data-type="recent-posts"] article.media .date {
+    font-size: .75rem !important;
+    line-height: 1.3;
+    margin-bottom: .2rem;
+}
+
+/* ---------------------------------
+ *  Restrained Editorial Blockquotes
+ * --------------------------------- */
+html .content blockquote {
+    background: color-mix(in oklab, var(--m3-surface-container) 45%, transparent);
+    color: var(--m3-on-surface-variant);
+    border: none;
+    border-inline-start: 2.5px solid color-mix(in oklab, var(--m3-outline-variant) 85%, transparent);
+    border-radius: 3px var(--m3-r-m) var(--m3-r-m) 3px;
+    padding: .7em 1.15em .7em 2.35em;
+    font-size: .95em;
+    font-weight: 400;
+    line-height: 1.68;
+}
+
+html .content blockquote::before {
+    content: "\201C";
+    position: absolute;
+    inset-inline-start: .45em;
+    top: .28em;
+    font: 700 1.85em/1 var(--m3-font);
+    color: color-mix(in oklab, var(--m3-outline) 55%, transparent);
+}
+
+html .content blockquote p:not(:last-child),
+html .content blockquote ul:not(:last-child),
+html .content blockquote ol:not(:last-child) {
+    margin-bottom: .5em;
+}
+
+@media screen and (max-width: 768px) {
+    html .content blockquote {
+        padding: .65em .95em .65em 2.05em;
+    }
+
+    html .content blockquote::before {
+        inset-inline-start: .38em;
+        font-size: 1.65em;
+    }
+}
+
+/* ---------------------------------
+ *  Codeblock Header Cleanup
+ * --------------------------------- */
+html .content figure.highlight figcaption {
+    padding: .3em .75em;
+}
+
+/* Float copy button cleanly with zero blank header row on short/untitled blocks */
+html .content figure.highlight figcaption:has(.level-left:empty) {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    left: auto;
+    width: auto;
+    padding: 0;
+    background: transparent;
+    z-index: 2;
+}
+
+html .content figure.highlight:has(figcaption .level-left:empty) .highlight-body {
+    padding: .45rem .25rem;
+}
+
+/* ---------------------------------
+ *  Web Share Cleanup (Hide English fallback notice & disabled button on desktop)
+ * --------------------------------- */
+html .hexo-component-share [role="status"],
+html .hexo-component-share [data-share-native]:has(> button[disabled]) {
+    display: none !important;
+}
+
+/* ---------------------------------
+ *  Waline Theme Integration (Higher specificity than waline.css :root)
+ * --------------------------------- */
+#waline-thread,
+#waline-thread [data-waline] {
+    --waline-theme-color: var(--m3-primary);
+    --waline-active-color: var(--m3-primary);
+    --waline-bgcolor: var(--m3-surface-container-low);
+    --waline-bgcolor-light: var(--m3-surface-container);
+    --waline-bgcolor-hover: var(--m3-surface-container-highest);
+    --waline-info-bgcolor: var(--m3-surface-container-high);
+    --waline-border-color: var(--m3-outline-variant);
+    --waline-color: var(--m3-on-surface);
+    --waline-info-color: var(--m3-on-surface-variant);
+}
+
+/* ---------------------------------
+ *  APlayer M3E Theme Integration (Auto Light & Dark via --m3-* tokens)
+ * --------------------------------- */
+html .aplayer {
+    background: var(--m3-surface-container-high);
+    color: var(--m3-on-surface);
+    box-shadow: 0 0 0 1px var(--m3-outline-variant);
+    border-radius: var(--m3-r-m);
+    overflow: hidden;
+}
+
+html .aplayer .aplayer-pic {
+    background-color: var(--m3-primary-container) !important;
+}
+
+html .aplayer .aplayer-pic .aplayer-button {
+    border-color: var(--m3-on-primary-container);
+    background: color-mix(in oklab, var(--m3-on-primary-container) 12%, transparent);
+}
+
+html .aplayer .aplayer-pic .aplayer-button path {
+    fill: var(--m3-on-primary-container);
+}
+
+html .aplayer .aplayer-info {
+    border-bottom-color: var(--m3-outline-variant);
+}
+
+html .aplayer .aplayer-info .aplayer-music .aplayer-title {
+    color: var(--m3-on-surface);
+}
+
+html .aplayer .aplayer-info .aplayer-music .aplayer-author,
+html .aplayer .aplayer-info .aplayer-controller .aplayer-time {
+    color: var(--m3-on-surface-variant);
+}
+
+html .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon path {
+    fill: var(--m3-on-surface-variant);
+}
+
+html .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar {
+    background: var(--m3-outline-variant);
+}
+
+html .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar .aplayer-played {
+    background: var(--m3-primary) !important;
+}
+
+/* ---------------------------------
+ *  Dark Mode Polish (Logo & White-bg Diagrams)
+ * --------------------------------- */
+html[data-appearance="dark"] .navbar-logo img,
+html[data-appearance="dark"] .footer-logo img {
+    filter: invert(0.92);
+}
+
+html[data-appearance="dark"] .content img {
+    filter: brightness(0.9);
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-appearance="auto"] .navbar-logo img,
+    html[data-appearance="auto"] .footer-logo img {
+        filter: invert(0.92);
+    }
+
+    html[data-appearance="auto"] .content img {
+        filter: brightness(0.9);
+    }
+}
