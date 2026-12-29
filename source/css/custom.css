@@ -444,6 +444,14 @@ html .hexo-component-share [data-share-native]:has(> button[disabled]) {
     margin-bottom: 0;
 }
 
+#waline-thread .wl-content img[src*="expression"],
+#waline-thread .wl-content img[src*="tw-emoji"] {
+    display: inline-block;
+    vertical-align: baseline;
+    height: 1.25em;
+    margin: -.125em .25em;
+}
+
 /* ---------------------------------
  *  APlayer M3E Theme Integration (Auto Light & Dark via --m3-* tokens)
  * --------------------------------- */

@@ -69,7 +69,8 @@ search:
 # Comment plugin configurations (Waline v3)
 comment:
     type: waline
-    server_url: https://waline-ray-eldath-me.vercel.app/
+    server_url: https://waline.ray-eldath.me
+    path: "window.location.pathname.replace(/index\\.html$/, '')"
     lang: zh-CN
     pageview: false
     emoji:
@@ -102,8 +103,8 @@ widgets:
         position: left
         type: profile
         author: Ray Eldath
-        author_title: DB & Systems
-        location: Guangzhou, China
+        author_title: LLM & DB & Systems
+        location: Shenzhen, China
         avatar: /img/avatar.jpg
         avatar_rounded: true
         follow_link: 'https://t.me/kaedeharakazuha17'

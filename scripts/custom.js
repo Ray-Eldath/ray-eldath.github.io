@@ -61,6 +61,12 @@ hexo.extend.filter.register('after_render:html', (html, data) => {
     // 5a. Drop Noto Sans SC from M3E's font URL so Chinese UI uses fast native system sans-serif
     html = html.replace(/&amp;family=Noto\+Sans\+SC:wght@100\.\.900/g, '');
 
+    // 5a2. Inject Cloudflare Turnstile sitekey into Waline.init without editing theme source
+    html = html.replace(
+        /(Waline\.init\(\{\s*el:\s*'#waline-thread',)/,
+        "$1\n            turnstileKey: '0x4AAAAAAHHk5gQ5JG_FT-lc',"
+    );
+
     // 5b. Remove per-page APlayer assets (loaded once globally in head_end for PJAX)
     html = html.replace(/<link[^>]*class="aplayer-style-marker"[^>]*>/g, '');
     html = html.replace(/<script[^>]*class="aplayer-script-marker"[^>]*><\/script>/g, '');
