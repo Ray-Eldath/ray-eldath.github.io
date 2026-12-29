@@ -444,12 +444,18 @@ html .hexo-component-share [data-share-native]:has(> button[disabled]) {
     margin-bottom: 0;
 }
 
-#waline-thread .wl-content img[src*="expression"],
-#waline-thread .wl-content img[src*="tw-emoji"] {
+#waline-thread .wl-content img.wl-emoji,
+#waline-thread .wl-content img.vemoji,
+#waline-thread .wl-content img[src*="walinejs/emojis"],
+#waline-thread .wl-content img[src*="@waline/emojis"],
+#waline-thread .wl-content img[src*="/tw-emoji/"],
+#waline-thread .wl-content img[src*="/expression/"] {
     display: inline-block;
     vertical-align: baseline;
     height: 1.25em;
+    width: auto;
     margin: -.125em .25em;
+    border-radius: 0;
 }
 
 /* ---------------------------------

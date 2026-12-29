@@ -1,6 +1,23 @@
 /* global hexo */
 'use strict';
 
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+let cachedCustomCssHash = null;
+function getCustomCssHash() {
+    if (cachedCustomCssHash) return cachedCustomCssHash;
+    try {
+        const cssPath = path.join(hexo.source_dir, 'css', 'custom.css');
+        const content = fs.readFileSync(cssPath);
+        cachedCustomCssHash = crypto.createHash('sha256').update(content).digest('hex').slice(0, 8);
+    } catch {
+        cachedCustomCssHash = '0';
+    }
+    return cachedCustomCssHash;
+}
+
 // 1. Use upstream marked-cjk-friendly extension via hexo-renderer-marked's official hook
 const markedCjkFriendly = require('marked-cjk-friendly').default;
 hexo.extend.filter.register('marked:use', use => {
@@ -11,7 +28,7 @@ hexo.extend.filter.register('marked:use', use => {
 hexo.extend.injector.register('head_end', () => {
     return [
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;1,400&amp;family=Noto+Serif+SC:wght@400;700&amp;display=swap">',
-        '<link rel="stylesheet" href="/css/custom.css">',
+        '<link rel="stylesheet" href="/css/custom.css?v=' + getCustomCssHash() + '">',
         '<link rel="stylesheet" href="/assets/css/APlayer.min.css">',
         '<script src="/assets/js/APlayer.min.js"></script>',
         '<script>document.addEventListener("hexo:page:before-replace",function(){if(Array.isArray(window.aplayers)){window.aplayers.forEach(function(ap){try{ap.pause();ap.destroy();}catch(e){}});window.aplayers=[];}});</script>'
@@ -37,6 +54,7 @@ hexo.extend.filter.register('template_locals', locals => {
 let cachedShowUpdatedPaths = null;
 hexo.extend.filter.register('generateBefore', () => {
     cachedShowUpdatedPaths = null;
+    cachedCustomCssHash = null;
 });
 
 function getShowUpdatedPaths() {
